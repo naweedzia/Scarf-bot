@@ -1,0 +1,17 @@
+# اجرا:  docker compose up -d --build
+# لاگ:    docker compose logs -f
+# توقف:   docker compose down
+services:
+  bot:
+    build: .
+    container_name: ziaei-shop-bot
+    restart: unless-stopped
+    env_file:
+      - .env            # TELEGRAM_BOT_TOKEN / ADMIN_ID / GEMINI_API_KEY
+    volumes:
+      - ./data:/data    # محل ماندگار shop.db
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

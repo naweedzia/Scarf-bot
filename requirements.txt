@@ -1,0 +1,7 @@
+python-telegram-bot==22.8
+httpx
+tornado
+reportlab
+arabic-reshaper
+python-bidi
+pillow

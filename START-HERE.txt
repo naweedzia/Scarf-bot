@@ -1,0 +1,12 @@
+ربات فروشگاه روسری ضیایی
+
+۱) unzip telegram-bot.zip -d ~/ziaei-telegram-shop
+۲) cd ~/ziaei-telegram-shop/telegram-bot
+۳) pkg install python unzip -y && pip install -r requirements.txt
+۴) bash setup.sh        (توکن جدید + آیدی مدیر + کلید AI اختیاری)
+۵) python bot.py
+۶) در تلگرام: /start و /admin و /status
+
+هیچ سرور، دامنه یا وبهوکی لازم نیست.
+توکن/کلید را داخل کد نگذارید؛ فقط در setup.sh یا Environment پنل.
+برای اجرای ۲۴ ساعته: deploy/FREE-HOSTING.md

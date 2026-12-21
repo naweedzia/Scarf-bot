@@ -1,0 +1,25 @@
+[Unit]
+Description=Ziaei Scarf Telegram Shop Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=botuser
+WorkingDirectory=/opt/ziaei-telegram-shop/telegram-bot
+# توکن و آیدی را در این فایل با دسترسی 600 بگذارید (نه در کد):
+EnvironmentFile=-/opt/ziaei-telegram-shop/telegram-bot/.env
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/ziaei-telegram-shop/telegram-bot/.venv/bin/python bot.py
+Restart=always
+RestartSec=10
+# اگر بیش از ۵ بار در ۵ دقیقه کرش کرد، فعلاً متوقف شود تا لاگ بررسی شود
+StartLimitIntervalSec=300
+StartLimitBurst=5
+StandardOutput=append:/opt/ziaei-telegram-shop/telegram-bot/logs/bot.log
+StandardError=append:/opt/ziaei-telegram-shop/telegram-bot/logs/bot.log
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
